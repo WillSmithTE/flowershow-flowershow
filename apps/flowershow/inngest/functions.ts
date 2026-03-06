@@ -180,7 +180,7 @@ export const syncSite = inngest.createFunction(
                 const extension = ghTreeItem.path.split('.').pop() || '';
 
                 const urlPath = (() => {
-                  if (['md', 'mdx'].includes(extension)) {
+                  if (['md', 'mdx', 'txt'].includes(extension)) {
                     const _urlPath = resolveFilePathToUrlPath({
                       target: filePath,
                     });
@@ -210,7 +210,7 @@ export const syncSite = inngest.createFunction(
                     sha: ghTreeItem.sha,
                     metadata: Prisma.JsonNull,
                     extension,
-                    syncStatus: ['md', 'mdx'].includes(extension)
+                    syncStatus: ['md', 'mdx', 'txt'].includes(extension)
                       ? 'PROCESSING'
                       : 'SUCCESS',
                   },

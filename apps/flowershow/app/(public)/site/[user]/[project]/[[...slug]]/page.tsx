@@ -223,7 +223,7 @@ export default async function SitePage(props: {
 
   let compiledContent: React.JSX.Element;
 
-  const isMarkdown = blob.path.endsWith('.md');
+  const isMarkdown = blob.path.endsWith('.md') || blob.path.endsWith('.txt');
   const isMdx = blob.path.endsWith('.mdx');
   const renderMode = metadata?.syntaxMode ?? site.syntaxMode;
 

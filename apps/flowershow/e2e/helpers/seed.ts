@@ -71,10 +71,10 @@ const BUCKET = process.env.S3_BUCKET_NAME || 'flowershow';
 /** Compute appPath from a file path (mirrors Inngest sync logic) */
 function computeAppPath(filePath: string): string | null {
   const ext = path.extname(filePath).slice(1);
-  if (!['md', 'mdx'].includes(ext)) return null;
+  if (!['md', 'mdx', 'txt'].includes(ext)) return null;
 
   const urlPath = filePath
-    .replace(/\.(md|mdx)$/, '') // strip extension
+    .replace(/\.(md|mdx|txt)$/, '') // strip extension
     .replace(/\/(index|README)$/, '') // strip trailing index/README
     .replace(/^(index|README)$/, ''); // root index/README → empty
 
@@ -89,6 +89,7 @@ function getContentType(ext: string): string {
   const map: Record<string, string> = {
     md: 'text/markdown',
     mdx: 'text/markdown',
+    txt: 'text/markdown',
     json: 'application/json',
     jpg: 'image/jpeg',
     jpeg: 'image/jpeg',
@@ -181,7 +182,7 @@ async function uploadFixturesForSite(
     let permalink: string | null = null;
     let shouldPublish = true;
 
-    if (['md', 'mdx'].includes(ext)) {
+    if (['md', 'mdx', 'txt'].includes(ext)) {
       const parsed = await parseMarkdownForSync({
         markdown: content.toString(),
         path: filePath,

@@ -141,7 +141,7 @@ function parseSiteIds(args: string[]): string[] {
 }
 
 function isMarkdown(key: string): boolean {
-  return /\.(md|mdx)$/i.test(key);
+  return /\.(md|mdx|txt)$/i.test(key);
 }
 
 /**
@@ -187,7 +187,7 @@ function parseMarkdownFile(
     path
       .split('/')
       .pop()
-      ?.replace(/\.(mdx|md)$/, '') ||
+      ?.replace(/\.(mdx|md|txt)$/, '') ||
     '';
 
   return {

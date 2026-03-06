@@ -26,7 +26,7 @@ export const publishNoteInputShape = {
   path: z
     .string()
     .describe(
-      'File path for the note, e.g. "notes/my-note.md". Must end in .md or .mdx.',
+      'File path for the note, e.g. "notes/my-note.md". Must end in .md, .mdx, or .txt.',
     ),
   content: z.string().describe('The markdown content to publish'),
 };

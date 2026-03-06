@@ -56,7 +56,7 @@ export const resolveFilePathToUrlPath = ({
   }
 
   const [, , ext = ''] = filePath.match(/^(.+?)(?:\.([^.\/]+))?$/) ?? [];
-  const isMarkdown = ext === 'md' || ext === 'mdx' || !ext;
+  const isMarkdown = ext === 'md' || ext === 'mdx' || ext === 'txt' || !ext;
   const useRawUrlPath = !isMarkdown;
 
   // normalize origin file path so that it always has a leading slash
@@ -78,7 +78,7 @@ export const resolveFilePathToUrlPath = ({
   } else {
     resolvedUrlPath =
       resolvedPath
-        .replace(/\.(mdx?|md)/, '')
+        .replace(/\.(mdx?|md|txt)/, '')
         .replace(/\/?(index|README)$/, '') || '/';
   }
 

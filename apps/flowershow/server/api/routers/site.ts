@@ -983,7 +983,7 @@ export const siteRouter = createTRPCRouter({
           const blobs = (await ctx.db.blob.findMany({
             where: {
               siteId: site.id,
-              extension: { in: ['md', 'mdx'] },
+              extension: { in: ['md', 'mdx', 'txt'] },
               metadata: { not: Prisma.AnyNull }, // metadata must exist
               OR: [
                 { metadata: { path: ['publish'], equals: true } }, // explicitly published
@@ -1080,7 +1080,7 @@ export const siteRouter = createTRPCRouter({
                 AND "path" LIKE ${dir + '%'}
                 AND "path" !~ ${dirReadmePattern}
                 AND "path" !~ ${dirIndexPattern}
-                AND "extension" IN ('md', 'mdx')
+                AND "extension" IN ('md', 'mdx', 'txt')
               ORDER BY
                 ("metadata"->>'date')::timestamp DESC NULLS LAST,
                 "metadata"->>'title' ASC NULLS LAST
@@ -1159,8 +1159,9 @@ export const siteRouter = createTRPCRouter({
               blob = candidates[0]!;
             } else if (candidates.length > 1) {
               blob =
-                candidates.find((b) => /(?:^|\/)index\.mdx?$/.test(b.path)) ??
-                candidates[0]!;
+                candidates.find((b) =>
+                  /(?:^|\/)index\.(mdx?|txt)$/.test(b.path),
+                ) ?? candidates[0]!;
             }
           }
 
@@ -1169,7 +1170,7 @@ export const siteRouter = createTRPCRouter({
             blob = await ctx.db.blob.findFirst({
               where: {
                 siteId: input.siteId,
-                extension: { in: ['md', 'mdx'] },
+                extension: { in: ['md', 'mdx', 'txt'] },
               },
               orderBy: { path: 'asc' },
             });
@@ -1433,6 +1434,7 @@ export const siteRouter = createTRPCRouter({
                     OR: [
                       { path: { endsWith: authorPath + '.md' } },
                       { path: { endsWith: authorPath + '.mdx' } },
+                      { path: { endsWith: authorPath + '.txt' } },
                     ],
                   },
                 });

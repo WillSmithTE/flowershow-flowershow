@@ -228,7 +228,7 @@ export function validateFiles(files: FileInfo[]): boolean {
   }
 
   const hasMarkdownOrHtml = files.some((f) =>
-    ['md', 'mdx', 'html'].includes(f.extension),
+    ['md', 'mdx', 'html', 'txt'].includes(f.extension),
   );
   if (!hasMarkdownOrHtml) {
     console.warn(
