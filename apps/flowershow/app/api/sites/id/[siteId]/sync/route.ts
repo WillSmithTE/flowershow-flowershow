@@ -288,7 +288,7 @@ export async function POST(
           const extension = file.path.split('.').pop()?.toLowerCase() || '';
 
           const urlPath = (() => {
-            if (['md', 'mdx'].includes(extension)) {
+            if (['md', 'mdx', 'txt'].includes(extension)) {
               const _urlPath = resolveFilePathToUrlPath({
                 target: file.path,
               });

@@ -245,7 +245,7 @@ async function handleMessage({ msg, storage, sql, typesense }) {
     if (!/^[\w-]+$/.test(siteId) || !/^[\w-]+$/.test(branch)) {
       throw new Error(`Invalid siteId or branch: ${siteId}, ${branch}`);
     }
-    if (!path.match(/\.(md|mdx)$/i)) {
+    if (!path.match(/\.(md|mdx|txt)$/i)) {
       try {
         await processNonMarkdownFile({ storage, sql, siteId, branch, path });
       } catch (e) {

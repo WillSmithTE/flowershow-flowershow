@@ -93,7 +93,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Validate each file
-    const markdownExtensions = ['md', 'mdx'];
+    const markdownExtensions = ['md', 'mdx', 'txt'];
     let totalSize = 0;
     let hasMarkdownFile = false;
 
@@ -152,7 +152,7 @@ export async function POST(request: NextRequest) {
     // Require at least one markdown file
     if (!hasMarkdownFile) {
       return NextResponse.json(
-        { error: 'At least one markdown file (.md, .mdx) is required' },
+        { error: 'At least one markdown file (.md, .mdx, .txt) is required' },
         { status: 400 },
       );
     }
@@ -186,7 +186,7 @@ export async function POST(request: NextRequest) {
       const extension = file.fileName.split('.').pop()?.toLowerCase()!;
 
       const appPath = (() => {
-        if (['md', 'mdx'].includes(extension)) {
+        if (['md', 'mdx', 'txt'].includes(extension)) {
           const _urlPath = resolveFilePathToUrlPath({
             target: file.fileName,
           });

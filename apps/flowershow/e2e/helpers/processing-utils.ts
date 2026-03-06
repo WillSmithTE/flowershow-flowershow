@@ -94,7 +94,7 @@ export async function parseMarkdownForSync({
       filePath
         .split('/')
         .pop()
-        ?.replace(/\.(mdx|md)$/, '') ||
+        ?.replace(/\.(mdx|md|txt)$/, '') ||
       '';
 
     parsed = {

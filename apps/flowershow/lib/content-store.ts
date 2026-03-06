@@ -132,6 +132,7 @@ export const getContentType = (extension: string): ContentType => {
   switch (extension) {
     case 'md':
     case 'mdx':
+    case 'txt':
       return 'text/markdown';
     case 'html':
       return 'text/html';
